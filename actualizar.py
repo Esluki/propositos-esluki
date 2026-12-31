@@ -27,6 +27,13 @@ def segundos(duracion):
     return d * 86400 + h * 3600 + mi * 60 + s
 
 
+def suscriptores():
+    r = pedir("https://www.googleapis.com/youtube/v3/channels",
+              {"part": "statistics", "forHandle": YOUTUBE_HANDLE, "key": os.environ["YOUTUBE_API_KEY"]})
+    s = r["items"][0]["statistics"]
+    return None if s.get("hiddenSubscriberCount") else int(s["subscriberCount"])
+
+
 def youtube(items):
     api = "https://www.googleapis.com/youtube/v3/"
     key = os.environ["YOUTUBE_API_KEY"]
@@ -81,6 +88,10 @@ def main():
             funcion(datos["items"])
         except Exception as e:
             fallos.append(f"{nombre}: {type(e).__name__} {e}")
+    try:
+        datos["subs"] = suscriptores()
+    except Exception as e:
+        fallos.append(f"Suscriptores: {type(e).__name__} {e}")
     datos["fallos"] = [f.split(":")[0] for f in fallos]
     datos["actualizado"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open("data.json", "w", encoding="utf-8") as f:

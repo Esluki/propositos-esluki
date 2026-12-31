@@ -41,6 +41,7 @@ a{color:var(--tw)}
 <div class="nav"><button id="prev" aria-label="Día anterior">←</button><strong id="date"></strong><button id="next" aria-label="Día siguiente">→</button></div>
 <div id="goals" style="display:grid;gap:14px"></div>
 <section class="year" aria-label="Total del año"><h2>Todo 2027</h2><div id="year" class="year"></div></section>
+<section style="--c:var(--yt)"><div class="head"><div><h2>100.000 suscriptores</h2><p class="muted">YouTube</p></div><span class="count" id="subs">–</span></div><div class="bar"><i id="subsbar"></i></div><p class="muted" id="subsleft">Aún sin datos.</p></section>
 <p class="muted" id="upd"></p>
 <p class="muted">Se marca solo con lo publicado en YouTube y Twitch. TikTok no se comprueba: se da por hecho que cada Short también se sube allí.</p>
 <p><a href="https://www.tiktok.com/@eesluki_" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@esluki" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.twitch.tv/esluki_" target="_blank" rel="noopener">Twitch</a></p>
@@ -72,6 +73,12 @@ $("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
 async function load(){
  try{const r=await fetch("data.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
   items=Object.values(d.items);
+  if(Number.isFinite(d.subs)){
+   const n=d.subs,f=x=>x.toLocaleString("es-ES");
+   $("subs").textContent=f(n);
+   $("subsbar").style.width=Math.min(100,n/1000)+"%";
+   $("subsleft").textContent=n>=100000?"¡Objetivo conseguido!":`Faltan unos ${f(100000-n)}.`;
+  }
   $("upd").textContent=(d.actualizado?"Última comprobación: "+new Date(d.actualizado).toLocaleString("es-ES"):"Aún no se ha hecho la primera comprobación.")+(d.fallos.length?" · Falló: "+d.fallos.join(", "):"");
  }catch(e){$("upd").textContent="No se pudieron cargar los datos."}
  render()}
