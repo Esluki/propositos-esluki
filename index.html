@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propósitos 2027 de esluki_</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}
+/* cabecera grande + tres metas como filas con casillas + total anual */
+:root{--bg:#f1f0f8;--panel:#fff;--fg:#17132b;--muted:#5d5877;--line:#d9d6ea;--clip:#d6246e;--tw:#7438e8;--yt:#d92d20;--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110d1f;--panel:#1b1630;--fg:#f2efff;--muted:#a9a3c6;--line:#332c52;--clip:#ff5c9d;--tw:#a579ff;--yt:#ff6b5e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#110d1f;--panel:#1b1630;--fg:#f2efff;--muted:#a9a3c6;--line:#332c52;--clip:#ff5c9d;--tw:#a579ff;--yt:#ff6b5e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
+main{max-width:760px;margin:auto;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{font:800 clamp(3rem,14vw,6.5rem)/.9 var(--disp);margin:0;letter-spacing:-.03em;overflow-wrap:anywhere}
+h2{font:800 1.5rem/1.1 var(--disp);margin:0}
+p{margin:0}.muted{color:var(--muted)}
+.lead{font:500 1.35rem/1.3 var(--disp)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav strong{text-align:center;text-transform:capitalize}
+button{font:600 .95rem var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tw);outline-offset:2px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;--c:var(--clip)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.count{font:800 1.5rem var(--disp);color:var(--c);font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
+.slots span{display:grid;place-items:center;min-height:60px;border-radius:8px;border:2px dashed var(--line);font:800 1.2rem var(--disp)}
+.slots span.on{background:var(--c);border:2px solid var(--c);color:var(--bg)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+.year{display:grid;gap:14px}
+.year div.row{display:grid;gap:6px;font-variant-numeric:tabular-nums}
+a{color:var(--tw)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>esluki_</h1><p class="lead">Propósitos 2027</p><p class="muted" id="status"></p></header>
+<div class="nav"><button id="prev" aria-label="Día anterior">←</button><strong id="date"></strong><button id="next" aria-label="Día siguiente">→</button></div>
+<div id="goals" style="display:grid;gap:14px"></div>
+<section class="year" aria-label="Total del año"><h2>Todo 2027</h2><div id="year" class="year"></div></section>
+<p class="muted" id="upd"></p>
+<p class="muted">Se marca solo con lo publicado en YouTube y Twitch. TikTok no se comprueba: se da por hecho que cada Short también se sube allí.</p>
+<p><a href="https://www.tiktok.com/@eesluki_" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@esluki" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.twitch.tv/esluki_" target="_blank" rel="noopener">Twitch</a></p>
+</main>
+<script>
+const G=[
+{k:"c",n:5,t:"Clips del día",s:"YouTube Shorts (y TikTok)",c:"--clip",total:1825,y:"Clips"},
+{k:"s",n:3,t:"Streams de la semana",s:"Twitch",c:"--tw",total:156,y:"Streams",w:1},
+{k:"v",n:2,t:"Vídeos largos de la semana",s:"YouTube",c:"--yt",total:104,y:"Vídeos largos",w:1}];
+const $=id=>document.getElementById(id);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hoy=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Madrid"}).format(new Date());
+const local=s=>new Date(s+"T12:00:00");
+let items=[],day=local(hoy()<"2027-01-01"?"2027-01-01":hoy()>"2027-12-31"?"2027-12-31":hoy());
+function render(){
+ const h=hoy();
+ $("status").textContent=h<"2027-01-01"?"Empieza el 1 de enero de 2027.":h>"2027-12-31"?"2027 ha terminado.":`Día ${Math.round((local(h)-local("2027-01-01"))/864e5)+1} de 365.`;
+ $("date").textContent=day.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+ const mon=new Date(day);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+ const sun=new Date(mon);sun.setDate(sun.getDate()+6);
+ $("goals").innerHTML=G.map(g=>{
+  const v=items.filter(i=>i.tipo===g.k&&(g.w?i.dia>=iso(mon)&&i.dia<=iso(sun):i.dia===iso(day))).length;
+  return `<section style="--c:var(${g.c})"><div class="head"><div><h2>${g.t}</h2><p class="muted">${g.s}</p></div><span class="count">${v}/${g.n}</span></div><div class="slots" style="--n:${g.n}" aria-hidden="true">${Array.from({length:g.n},(_,i)=>`<span class="${i<v?"on":""}">${i<v?"✓":i+1}</span>`).join("")}</div></section>`}).join("");
+ $("year").innerHTML=G.map(g=>{const n=items.filter(i=>i.tipo===g.k).length;
+  return `<div class="row" style="--c:var(${g.c})"><div class="head"><span>${g.y}</span><strong>${n.toLocaleString("es-ES")} / ${g.total.toLocaleString("es-ES")}</strong></div><div class="bar"><i style="width:${Math.min(100,n/g.total*100)}%"></i></div></div>`}).join("");
+}
+const move=n=>{const d=new Date(day);d.setDate(d.getDate()+n);if(d.getFullYear()===2027){day=d;render()}};
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+async function load(){
+ try{const r=await fetch("data.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
+  items=Object.values(d.items);
+  $("upd").textContent=(d.actualizado?"Última comprobación: "+new Date(d.actualizado).toLocaleString("es-ES"):"Aún no se ha hecho la primera comprobación.")+(d.fallos.length?" · Falló: "+d.fallos.join(", "):"");
+ }catch(e){$("upd").textContent="No se pudieron cargar los datos."}
+ render()}
+render();load();setInterval(load,600000);
+</script>
+</body>
+</html>
